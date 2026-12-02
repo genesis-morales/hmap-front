@@ -89,4 +89,4 @@ Asegúrate de configurar el fallback a \`index.html\` para que el routing del la
 
 ## Licencia
 
-Proyecto de graduación - Universidad Fidélitas
+Proyecto de graduación - UNED
