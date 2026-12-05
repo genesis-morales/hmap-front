@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from './test'
 
 test.describe('Panel de Recepción', () => {
   test.use({ storageState: 'e2e/.auth/reception.json' })

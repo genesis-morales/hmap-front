@@ -1,9 +1,5 @@
-import { test as setup, expect } from '@playwright/test'
-
-const CREDS = {
-  admin: { email: 'admin@hmap.com', password: 'admin123' },
-  reception: { email: 'recepcion@hmap.com', password: 'recepcion123' },
-}
+import { test as setup, expect } from './test'
+import { requireTestAccount } from '../tests/test-environment'
 
 async function loginAndSave(
   page: import('@playwright/test').Page,
@@ -22,21 +18,23 @@ async function loginAndSave(
 }
 
 setup('authenticate as admin', async ({ page, baseURL }) => {
+  const credentials = requireTestAccount('ADMIN')
   await loginAndSave(
     page,
     baseURL!,
-    CREDS.admin.email,
-    CREDS.admin.password,
+    credentials.email,
+    credentials.password,
     'e2e/.auth/admin.json',
   )
 })
 
 setup('authenticate as reception', async ({ page, baseURL }) => {
+  const credentials = requireTestAccount('RECEPTION')
   await loginAndSave(
     page,
     baseURL!,
-    CREDS.reception.email,
-    CREDS.reception.password,
+    credentials.email,
+    credentials.password,
     'e2e/.auth/reception.json',
   )
 })
