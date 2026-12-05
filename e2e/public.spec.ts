@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test'
+import { createServer } from 'node:http'
+import { test, expect } from './test'
 
 // Helper para generar fechas futuras
 function futureDate(daysFromNow: number): string {
@@ -17,12 +18,44 @@ test.describe('Portal público (sin sesión)', () => {
   })
 
   test('las imágenes del catálogo se sirven desde Cloudinary', async ({ page }) => {
+    await page.route('https://res.cloudinary.com/**', route => route.fulfill({ path: 'public/favicon.svg' }))
     await page.goto('/')
     // Esperar a que al menos una imagen de habitación cargue
     const roomImg = page.locator('.room-card__media img').first()
     await expect(roomImg).toBeVisible()
     // Regresión: las imágenes deben ser URLs absolutas de Cloudinary
     await expect(roomImg).toHaveAttribute('src', /res\.cloudinary\.com/)
+  })
+
+  test('bloquea escrituras del navegador hacia un origen ajeno a la prueba', async ({ page }) => {
+    let received = 0
+    const outsideOrigin = createServer((_req, res) => {
+      received += 1
+      res.writeHead(204).end()
+    })
+    await new Promise<void>(resolve => outsideOrigin.listen(0, '127.0.0.1', resolve))
+
+    try {
+      const address = outsideOrigin.address()
+      if (!address || typeof address === 'string') throw new Error('Sin puerto de prueba')
+      await page.goto('/')
+
+      const sent = await page.evaluate(async url => {
+        try {
+          await fetch(url, { method: 'POST', mode: 'no-cors', body: 'fixture' })
+          return true
+        } catch {
+          return false
+        }
+      }, `http://127.0.0.1:${address.port}/`)
+
+      expect(sent).toBe(false)
+      expect(received).toBe(0)
+    } finally {
+      await new Promise<void>((resolve, reject) => {
+        outsideOrigin.close(error => error ? reject(error) : resolve())
+      })
+    }
   })
 
   test('la búsqueda de disponibilidad navega a resultados', async ({ page }) => {

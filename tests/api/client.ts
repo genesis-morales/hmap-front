@@ -1,10 +1,6 @@
-/**
- * Cliente HTTP tipado para tests de integración contra la API real.
- * Usa fetch nativo (Node 18+). La base URL se configura con la variable
- * de entorno VITE_API_URL (por defecto http://localhost:8080).
- */
+import { apiRequestUrl, localApiOrigin } from '../test-environment'
 
-const BASE_URL = process.env.VITE_API_URL ?? 'http://localhost:8080'
+const BASE_URL = localApiOrigin(process.env.VITE_API_URL)
 
 interface ApiOptions {
   method?: string
@@ -21,7 +17,8 @@ export async function api<T = unknown>(
   path: string,
   opts: ApiOptions = {},
 ): Promise<ApiResponse<T>> {
-  const res = await fetch(`${BASE_URL}${path}`, {
+  const res = await fetch(apiRequestUrl(BASE_URL, path), {
+    redirect: 'error',
     method: opts.method ?? 'GET',
     headers: {
       'Content-Type': 'application/json',

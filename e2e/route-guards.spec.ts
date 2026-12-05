@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from './test'
 
 test.describe('Guardas de ruta por rol (RNF-001)', () => {
   test('un usuario sin sesión no puede acceder al panel del cliente', async ({

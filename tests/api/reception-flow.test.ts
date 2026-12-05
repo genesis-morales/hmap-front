@@ -1,25 +1,10 @@
-/**
- * Tests de integración E2E contra la API real.
- * Cubren: catálogo, flujo completo (PENDIENTE → CHECK_OUT), cancelación,
- * y casos negativos / borde.
- *
- * Requisitos:
- * - Backend corriendo en http://localhost:8080 (o API_URL configurado)
- * - Variables de entorno: GUEST_EMAIL, GUEST_PASSWORD
- *
- * Ejecución:
- *   $env:GUEST_EMAIL="cliente@hmap.com"; $env:GUEST_PASSWORD="cliente123"; npm run test:api
- */
-
 import { describe, it, expect, beforeAll } from 'vitest'
 import { api, login } from './client'
+import { requireTestAccount } from '../test-environment'
 
 // Credenciales del seed del backend
-const RECEPTION = { email: 'recepcion@hmap.com', password: 'recepcion123' }
-const GUEST = {
-  email: process.env.GUEST_EMAIL!,
-  password: process.env.GUEST_PASSWORD!,
-}
+const RECEPTION = requireTestAccount('RECEPTION')
+const GUEST = requireTestAccount('GUEST')
 
 /** Genera fecha YYYY-MM-DD sumando días al día de hoy. Evita colisiones entre corridas. */
 function futureDate(daysFromNow: number): string {

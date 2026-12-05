@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from './test'
+import { requireTestAccount } from '../tests/test-environment'
 
 /**
  * HU-008/HU-010 — Flujo de reservas del cliente.
@@ -7,10 +8,7 @@ import { test, expect } from '@playwright/test'
  * Estrategia: usar fechas MUY lejanas (200+ días) para evitar conflictos.
  */
 test.describe('Cliente — motor de reservas', () => {
-  const CLIENT = {
-    email: 'cliente@hmap.com',
-    password: 'cliente123',
-  }
+  const CLIENT = requireTestAccount('GUEST')
 
   // Helper para generar fechas futuras dinámicas (partiendo de 200 días)
   function futureDate(daysFromNow: number): string {

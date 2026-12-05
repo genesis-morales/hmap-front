@@ -49,13 +49,16 @@ Los archivos optimizados se generan en \`dist/\`
 
 ## Tests
 
-\`\`\`bash
-# Tests E2E con Playwright
-npm run test:e2e
+Copia `.env.test.example` a `.env.test.local` y configura `VITE_API_URL` con el origen HTTP de una API local aislada. Usa tres cuentas de prueba propias de esa base con las variables `HMAP_TEST_*`. Las suites pueden modificar reservas y crear usuarios. Prepara una base desechable y un SMTP local o deshabilitado antes de iniciarlas.
 
-# Tests de integración API
+```bash
 npm run test:api
-\`\`\`
+npx playwright install chromium
+npm run e2e
+```
+
+Playwright inicia Vite en `http://localhost:5173`. Ambas suites rechazan un origen de API externo y bloquean redirecciones HTTP. Evita usar un proxy o túnel local hacia un servicio compartido. Los archivos de entorno y de sesión de pruebas se excluyen de Git.
+
 
 ## Estructura del Proyecto
 
