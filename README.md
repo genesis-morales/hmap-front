@@ -1,55 +1,55 @@
 # HMAP Frontend
 
-Frontend de la plataforma de gestión de reservas y recepción del Hotel Manuel Antonio Park.
+The Spanish-language web application for Hotel Manuel Antonio Park. Guests can browse rooms and manage bookings, and staff have dedicated reception and administration screens.
 
-## Stack Tecnológico
+[Project overview and architecture](https://github.com/genesis-morales/hmap-management#readme) · [Backend API and setup](https://github.com/genesis-morales/hmap-api#readme)
 
-- **React 19** + **TypeScript**
-- **Vite** - Build tool y dev server
-- **Ant Design** - Component library
-- **React Router 7** - Routing
-- **Axios** - HTTP client
-- **SCSS** - Estilos
+## Modules
 
-## Requisitos
+| Surface | Route | Features |
+| --- | --- | --- |
+| Public site | `/` and `/disponibilidad` | Hotel information, room details, and availability search. |
+| Guest portal | `/panel` | Profile, booking creation, booking history, and eligible changes or cancellations. |
+| Reception | `/panel-reception` | Occupancy, calendar, reservation search, manual bookings, arrivals and departures, and room inventory. |
+| Administration | `/panel-admin/usuarios` | Account management and role assignment. Administrators also have access to reception. |
 
-- Node.js 18+
-- npm 9+
+The [router](src/app/router.tsx) defines the public and role-based screens. The [API client](src/shared/api/client.ts) attaches the bearer JWT, and the backend enforces permissions and reservation ownership.
 
-## Instalación
+## Stack
 
-\`\`\`bash
-npm install
-\`\`\`
+The versions below come from [package-lock.json](package-lock.json). The declared ranges and npm commands are in [package.json](package.json).
 
-## Configuración
+| Area | Locked versions |
+| --- | --- |
+| Application | React and React DOM 19.2.7, React Router 7.18.1, Ant Design 6.5.0, and Axios 1.18.1 |
+| Build and styling | TypeScript 6.0.3, Vite 8.0.16, and Sass 1.101.0 |
+| Testing and linting | Vitest 4.1.10, Playwright 1.62.0, and ESLint 10.5.0 |
 
-Copia \`.env.example\` a \`.env\` y configura:
+## Run locally
 
-\`\`\`env
-VITE_API_URL=http://localhost:8080
-VITE_GOOGLE_MAPS_API_KEY=tu_api_key
-\`\`\`
+Use Node.js 22.13 or newer within the 22.x line, or Node.js 24.x, with npm. Start a local [HMAP API](https://github.com/genesis-morales/hmap-api#readme) for availability and account flows.
 
-## Desarrollo
-
-\`\`\`bash
+```bash
+git clone https://github.com/genesis-morales/hmap-front.git
+cd hmap-front
+npm ci
 npm run dev
-\`\`\`
+```
 
-La aplicación estará disponible en http://localhost:5173
+Open `http://localhost:5173`. The checked-in `VITE_API_URL` defaults to `http://localhost:8080`. To override it locally, copy [.env.example](.env.example) to `.env.local` and set `VITE_API_URL` to your API origin. Vite exposes `VITE_*` values to the browser, so keep secrets out of those variables.
 
-## Build para Producción
+Run `npm run build` to create the static bundle in `dist/`. The [Vercel configuration](vercel.json) rewrites SPA routes to `index.html`.
 
-\`\`\`bash
-npm run build
-\`\`\`
+## Testing
 
-Los archivos optimizados se generan en \`dist/\`
+Use a running loopback API with a disposable PostgreSQL database and generated test accounts. [Backend test setup](https://github.com/genesis-morales/hmap-api#testing)
 
-## Tests
-
-Copia `.env.test.example` a `.env.test.local` y configura `VITE_API_URL` con el origen HTTP de una API local aislada. Usa tres cuentas de prueba propias de esa base con las variables `HMAP_TEST_*`. Las suites pueden modificar reservas y crear usuarios. Prepara una base desechable y un SMTP local o deshabilitado antes de iniciarlas.
+1. Copy [.env.test.example](.env.test.example) to `.env.test.local`. Set `VITE_API_URL` to a local HTTP origin such as `http://localhost:8080`.
+2. Set the email and password for each fixture account.
+   - Administrator — `HMAP_TEST_ADMIN_EMAIL` and `HMAP_TEST_ADMIN_PASSWORD`
+   - Receptionist — `HMAP_TEST_RECEPTION_EMAIL` and `HMAP_TEST_RECEPTION_PASSWORD`
+   - Guest — `HMAP_TEST_GUEST_EMAIL` and `HMAP_TEST_GUEST_PASSWORD`
+3. Stop any dev server using port 5173 before running Playwright. Playwright starts its own Vite instance.
 
 ```bash
 npm run test:api
@@ -57,39 +57,12 @@ npx playwright install chromium
 npm run e2e
 ```
 
-Playwright inicia Vite en `http://localhost:5173`. Ambas suites rechazan un origen de API externo y bloquean redirecciones HTTP. Evita usar un proxy o túnel local hacia un servicio compartido. Los archivos de entorno y de sesión de pruebas se excluyen de Git.
+The Vitest client and Playwright browser fixture restrict API traffic to the configured loopback origin and reject API redirects. The suites create users and modify reservations in the test database. Keep test credentials and Playwright session files untracked.
 
+## Project documentation
 
-## Estructura del Proyecto
+The [frontend reference index](docs/README.md) links to the academic requirements, user stories, and original API design notes.
 
-\`\`\`
-src/
-├── app/           # Configuración de la app y router
-├── features/      # Módulos por funcionalidad
-│   ├── auth/      # Autenticación y autorización
-│   ├── client/    # Portal del cliente
-│   ├── reception/ # Panel de recepción
-│   ├── admin/     # Panel de administración
-│   └── rooms/     # Catálogo de habitaciones
-└── shared/        # Componentes y utilidades compartidas
-\`\`\`
+## Author
 
-## Roles y Permisos
-
-- **CLIENTE** - Portal de cliente (\`/panel\`)
-- **RECEPCIONISTA** - Panel de recepción (\`/panel-reception\`)
-- **ADMINISTRADOR** - Panel de administración (\`/panel-admin\`) + acceso a recepción
-
-## Deploy
-
-El frontend es una SPA estática. Puede desplegarse en cualquier servicio de hosting estático:
-- Vercel
-- Netlify
-- AWS S3 + CloudFront
-- Nginx/Apache
-
-Asegúrate de configurar el fallback a \`index.html\` para que el routing del lado del cliente funcione correctamente.
-
-## Licencia
-
-Proyecto de graduación - UNED
+Génesis Morales · Computer Engineering, Universidad Estatal a Distancia (UNED), Costa Rica.

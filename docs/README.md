@@ -1,49 +1,17 @@
-# Documentación del Proyecto
+# HMAP frontend reference
 
-## Referencia
+For setup, environment variables, and test commands, see the [frontend README](../README.md). For the system architecture and the component repositories, see the [HMAP integration repository](https://github.com/genesis-morales/hmap-management#readme).
 
-- [api-contrato.md](reference/api-contrato.md) - Contrato de endpoints de la API
-- [hu.md](reference/hu.md) - Historias de usuario
-- [requerimientos.md](reference/requerimientos.md) - Requerimientos funcionales y no funcionales
+## Academic reference
 
-## Arquitectura
+These original documents are in Spanish. Use the API's generated OpenAPI document for the current endpoint contract. [HMAP API reference](https://github.com/genesis-morales/hmap-api#readme)
 
-El frontend está organizado por features:
+- [API design notes](reference/api-contrato.md)
+- [User stories](reference/hu.md)
+- [Functional and non-functional requirements](reference/requerimientos.md)
 
-- **auth** - Autenticación, registro, recuperación de contraseña
-- **client** - Portal del cliente (búsqueda, reservas, perfil)
-- **reception** - Panel de recepción (ocupación, check-in/out, calendario)
-- **admin** - Panel de administración (gestión de usuarios)
-- **rooms** - Catálogo público de habitaciones
-- **shared** - Componentes, hooks y utilidades compartidas
+## Frontend conventions
 
-## Patrones de Código
-
-### Manejo de Errores
-
-Usar `applyApiError()` para formularios con validación campo por campo:
-
-```typescript
-try {
-  await api.create(values)
-} catch (error) {
-  applyApiError(error, form, 'Error al crear el recurso')
-}
-```
-
-### Modales
-
-Usar componentes compartidos de `shared/components/Modal`:
-
-- `ConfirmModal` - Confirmaciones simples
-- `FormModal` - Formularios en modal
-
-### Autenticación
-
-El contexto `AuthContext` maneja la sesión. `RequireAuth` protege rutas por rol:
-
-```typescript
-<RequireAuth roles={['ADMINISTRADOR']}>
-  <AdminPanel />
-</RequireAuth>
-```
+- [Routes](../src/app/router.tsx) connect the public, guest, reception, and administration screens. [RequireAuth](../src/features/auth/components/RequireAuth/RequireAuth.tsx) applies frontend role guards.
+- The [shared API client](../src/shared/api/client.ts) attaches the JWT and provides `applyApiError()` for mapping validation errors to form fields.
+- The [shared modal components](../src/shared/components/Modal/) include `ConfirmModal` for confirmations and `FormModal` for editing records.
