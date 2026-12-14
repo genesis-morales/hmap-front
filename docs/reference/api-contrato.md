@@ -1,5 +1,5 @@
 # Contrato de API — Propuesta
-**Proyecto HMAP** · Complemento de [plan-entregables.md](./plan-entregables.md)
+**Proyecto HMAP** · Referencia para las [historias de usuario](hu.md) y los [requerimientos](requerimientos.md).
 
 Contrato acordado entre frontend y backend. Convenciones ya establecidas en el Entregable 1:
 
@@ -63,7 +63,7 @@ User = {
 
 ## Entregable 2 — Portal Cliente + Reservas ✅ (API implementada)
 
-> Implementación documentada en [E2-RESERVAS.md](./E2-RESERVAS.md). Decisiones tomadas:
+> Consulta también la [implementación de reservas de la API](https://github.com/genesis-morales/hmap-api/tree/main/src/main/java/com/hmap/backend/reservation). Decisiones tomadas:
 > estado inicial de reserva = `PENDIENTE`; imágenes en Cloudinary (URLs absolutas en BD);
 > ventana de edición/cancelación configurable (`RESERVATION_EDIT_WINDOW_HOURS`, default 48 h).
 
